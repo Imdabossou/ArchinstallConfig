@@ -201,7 +201,8 @@
         "amd-ucode",
         "exfatprogs",
         "android-tools",
-        "android-udev"
+        "android-udev",
+        "kernel-modules-hook"
     ],
     "parallel_downloads": 5,
     "profile_config": {
