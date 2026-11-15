@@ -6,6 +6,8 @@ yes | sudo pacman -S --needed git base-devel && git clone https://aur.archlinux.
 yes | yay -S mkinitcpio-firmware konsave epson-inkjet-printer-escpr2 opencl-amd protonup-qt-bin jamesdsp-pipewire-bin rustdesk-bin gemini-cli
 # Required for AMD Video Encoding Handbrake
 yes | yay -S  amf-amdgpu-pro
+# Linux Modules Hook to stop issues by kernel updates
+sudo systemctl enable --now linux-modules-cleanup
 # QEMU virtualization services
 sudo systemctl enable libvirtd
 # Printer services
