@@ -35,6 +35,8 @@ curl -O https://raw.githubusercontent.com/imdabossou/archinstallconfig/main/desk
 curl -O https://raw.githubusercontent.com/imdabossou/archinstallconfig/main/desktop/Profile.orp
 # Wi-Fi country (wireless-regdb), without it Linux uses the restrictive "unknown country" rules
 sudo sed -i 's/^#WIRELESS_REGDOM="GB"/WIRELESS_REGDOM="GB"/' /etc/conf.d/wireless-regdom
+# Disable Wi-Fi power save on all networks (2 = off), gives much better speeds on the RTL8922AE
+printf '[connection]\nwifi.powersave=2\n' | sudo tee /etc/NetworkManager/conf.d/wifi-powersave-off.conf
 # Bluetooth
 sudo modprobe btusb
 sudo systemctl enable bluetooth
