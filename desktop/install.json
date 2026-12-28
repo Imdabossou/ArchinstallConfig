@@ -202,7 +202,8 @@
         "exfatprogs",
         "android-tools",
         "android-udev",
-        "kernel-modules-hook"
+        "kernel-modules-hook",
+        "wireless-regdb"
     ],
     "parallel_downloads": 5,
     "profile_config": {
