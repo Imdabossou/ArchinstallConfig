@@ -37,6 +37,9 @@ curl -O https://raw.githubusercontent.com/imdabossou/archinstallconfig/main/desk
 sudo sed -i 's/^#WIRELESS_REGDOM="GB"/WIRELESS_REGDOM="GB"/' /etc/conf.d/wireless-regdom
 # Disable Wi-Fi power save on all networks (2 = off), gives much better speeds on the RTL8922AE
 printf '[connection]\nwifi.powersave=2\n' | sudo tee /etc/NetworkManager/conf.d/wifi-powersave-off.conf
+# Keep the current Wi-Fi connection on 5GHz, as it sometimes falls back to 2.4GHz when it does not need to
+# Note - this also blocks 6GHz. If the router gets 6GHz, undo with: sudo nmcli connection modify "WIFI NAME" 802-11-wireless.band ""
+nmcli -t -f UUID,TYPE connection show --active | awk -F: '/802-11-wireless/{print $1}' | xargs -r -I{} sudo nmcli connection modify {} 802-11-wireless.band a
 # Bluetooth
 sudo modprobe btusb
 sudo systemctl enable bluetooth
